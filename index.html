@@ -192,7 +192,7 @@
         </article>
         <article class="download-card" id="linux-download">
           <h3>Linux</h3>
-          <p>64-bit x86 and ARM desktop builds. Use the <code>.deb</code> on compatible Debian and Ubuntu systems, or the AppImage on a compatible Linux desktop with FUSE.</p>
+          <p>64-bit x86 and ARM desktop builds. Choose a <code>.deb</code> for compatible Debian and Ubuntu desktops, or an AppImage for a compatible Linux desktop with FUSE.</p>
           <p id="linux-download-status" role="status">See the latest GitHub release for Linux package availability.</p>
           <ul class="linux-downloads" id="linux-downloads" aria-label="Linux packages" hidden>
             <li hidden><a data-linux-package="amd64.deb"><strong>Debian package</strong><span>x86-64</span></a></li>
@@ -205,11 +205,14 @@
       </div>
       <details class="terminal-install" id="terminal-install">
         <summary><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Install from a Linux terminal</summary>
-        <p>Once a Linux package is available, the installer picks the latest release for your architecture and verifies its SHA-256 checksum. It needs Bash, curl, Python 3, and sha256sum.</p>
+        <p>The installer finds the latest package for your architecture and verifies its SHA-256 checksum. It needs Bash, curl, Python 3, and sha256sum.</p>
         <p>On Debian or Ubuntu, run the installer as your desktop user. It asks for permission when APT installs the package.</p>
         <pre><code>curl -fsSLo cec-support-install.sh https://support.cec.direct/install.sh &amp;&amp; \
   bash cec-support-install.sh</code></pre>
-        <p>For an AppImage, <a class="download-link" href="install.sh" download="cec-support-install.sh">download the installer script</a>, then run <code>bash cec-support-install.sh --appimage</code> from that directory. Open <code>~/.local/bin/cec-support.AppImage</code> to start the app.</p>
+        <p>For a per-user AppImage install, run:</p>
+        <pre><code>curl -fsSLo cec-support-install.sh https://support.cec.direct/install.sh &amp;&amp; \
+  bash cec-support-install.sh --appimage</code></pre>
+        <p>To launch the AppImage, open <code>~/.local/bin/cec-support.AppImage</code>. You can also <a class="download-link" href="install.sh" download="cec-support-install.sh">download the installer script</a> separately.</p>
         <p>Run the same command again to update.</p>
       </details>
     </section>
