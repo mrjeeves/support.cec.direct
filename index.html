@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CEC Support · Help, tools, and KVMs</title>
-  <meta name="description" content="Get help with a Support Number, run Windows repairs or Linux diagnostics, and manage your CEC KVMs.">
+  <title>CEC Support · Remote help, performance and diagnostics</title>
+  <meta name="description" content="Get remote help on Windows and Linux. Review access requests, chat with your technician, check performance and manage your CEC KVMs.">
   <meta name="theme-color" content="#070711">
   <link rel="canonical" href="https://support.cec.direct/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" sizes="48x48 32x32 16x16" href="favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CEC Support · Help, tools, and KVMs">
-  <meta property="og:description" content="Get remote help and manage your CEC KVMs from a Windows or Linux desktop.">
+  <meta property="og:title" content="CEC Support · Remote help, performance and diagnostics">
+  <meta property="og:description" content="See how to approve a technician, follow a support session and check your computer’s performance.">
   <meta property="og:url" content="https://support.cec.direct/">
-  <meta property="og:image" content="https://support.cec.direct/assets/kvm-hero.png">
-  <meta property="og:image:alt" content="CEC KVM Pro, front and back">
+  <meta property="og:image" content="https://support.cec.direct/assets/support-overview.png">
+  <meta property="og:image:alt" content="CEC Support Overview with an example support number and computer details">
   <link rel="stylesheet" href="ds/cec/styles.css">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
@@ -25,7 +25,7 @@
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-enlarge" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></symbol>
     <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
     <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6L3 17a3 3 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-4 3-3-3zM16 3l5 5"/></symbol>
@@ -42,7 +42,7 @@
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
       <a class="brand" href="./"><img src="assets/cec-logo.png" width="44" height="32" alt=""><span>CEC <b>Support</b></span></a>
-      <div class="nav-links"><a href="#help">Get help</a><a href="#toolbox">Toolbox</a><a href="#kvms">KVMs</a></div>
+      <div class="nav-links"><a href="#help">Get help</a><a href="#performance">Performance</a><a href="#toolbox">Toolbox</a><a href="#kvms">KVMs</a></div>
       <a class="btn btn-primary btn-sm" href="#download">Download <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
     </nav>
   </header>
@@ -50,70 +50,120 @@
   <main id="main">
     <section class="hero wrap" id="help" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow">Meet CEC Support</span>
+        <span class="eyebrow">CEC Support for Windows &amp; Linux</span>
         <h1 id="hero-title">Your PC.<br>In good <span>hands.</span></h1>
-        <p class="hero-lede">Get remote help, run diagnostics, and manage your CEC KVMs from your desktop.</p>
+        <p class="hero-lede">Get help from a CEC technician. See who’s connected, chat while they work, and end access whenever you’re ready.</p>
         <a class="btn btn-primary download-main" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download CEC Support</a>
-        <p class="download-note">Free desktop app · <a href="#windows-download">Windows</a> &amp; <a href="#linux-download">Linux</a></p>
+        <p class="download-note">Free for <a href="#windows-download">Windows</a> and <a href="#linux-download">Linux</a></p>
+        <a class="phone-link" href="tel:+17133096361">Call CEC <strong>713.309.6361</strong></a>
       </div>
 
       <div class="support-tour" data-tour>
-        <div class="tour-heading"><span class="micro">Getting help is this simple</span><span class="preview-label">Illustrated preview</span></div>
-        <div class="app-window support-window">
-          <span class="preview-watermark" aria-hidden="true">PREVIEW</span>
-          <div class="window-bar"><span class="window-brand"><img src="assets/cec-logo.png" alt="">CEC Support</span><span class="window-dots" aria-hidden="true">— &nbsp; □ &nbsp; ×</span></div>
-          <div class="tour-panel" id="help-number" data-panel>
-            <div class="computer-label"><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg> My computer</div>
-            <div class="number-card">
-              <span>Your Support Number</span>
-              <strong class="support-number">418 552 903</strong>
-              <span class="ui-button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy number</span>
-            </div>
-            <p class="panel-note">Share it with your technician.</p>
-            <div class="privacy-line"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Your private connection starts here.</div>
-          </div>
-          <div class="tour-panel" id="help-approve" data-panel>
-            <div class="request-person"><span class="avatar">A</span><div><strong>Alex wants to connect</strong><span>View and control your screen</span></div></div>
-            <div class="verification"><span>Confirm your technician's name</span><strong>Alex</strong></div>
-            <div class="approval-options"><span class="ui-button primary">Approve for 3 hours</span><span class="ui-button">Just this once</span><span class="decline">Decline</span></div>
-          </div>
-          <div class="tour-panel" id="help-control" data-panel>
-            <div class="connection-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
-            <h2 class="panel-title">You're in control.</h2>
-            <div class="access-card"><span class="avatar">A</span><div><strong>Alex <span class="status-dot"></span></strong><span>Connected · Controlling</span><span>Access remaining: 2h 43m</span></div><span class="forget">Forget</span></div>
-            <p class="panel-note">“Forget” disconnects and removes access.</p>
-          </div>
-          <div class="window-footer"><span class="status-dot"></span> Example computer <span>Preview only</span></div>
+        <div class="tour-controls" role="group" aria-label="Preview the support steps" hidden>
+          <button type="button" data-step aria-controls="help-number" aria-pressed="true"><b>1</b>Share number</button>
+          <button type="button" data-step aria-controls="help-approve" aria-pressed="false"><b>2</b>Review request</button>
+          <button type="button" data-step aria-controls="help-control" aria-pressed="false"><b>3</b>Stay in control</button>
         </div>
-        <div class="tour-controls" aria-label="Preview the support steps" hidden>
-          <button type="button" data-step aria-controls="help-number" aria-pressed="true"><b>1</b><span>Share number</span></button>
-          <button type="button" data-step aria-controls="help-approve" aria-pressed="false"><b>2</b><span>Approve</span></button>
-          <button type="button" data-step aria-controls="help-control" aria-pressed="false"><b>3</b><span>Stay in control</span></button>
+        <div class="tour-scenes" aria-live="polite">
+          <figure id="help-number" data-panel>
+            <a class="screen-shot" href="assets/support-overview.png" aria-label="Enlarge preview of step 1. Share number">
+              <picture>
+                <source media="(max-width: 500px)" srcset="assets/support-overview-narrow.png" width="630" height="765">
+                <img src="assets/support-overview.png" width="1404" height="1122" alt="The Overview shows an example nine-digit support number and the Support access panel." fetchpriority="high">
+              </picture>
+              <span class="screen-label">Preview · Example data</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+            </a>
+            <figcaption>Open CEC Support on your computer. Read the nine-digit number in your app to your technician.</figcaption>
+          </figure>
+          <figure id="help-approve" data-panel>
+            <a class="screen-shot" href="assets/support-approval.png" aria-label="Enlarge preview of step 2. Review request">
+              <picture>
+                <source media="(max-width: 500px)" srcset="assets/support-approval-narrow.png" width="630" height="765">
+                <img src="assets/support-approval.png" width="1404" height="1122" alt="Alex at CEC requests screen control. The customer can approve three hours, approve once or decline." loading="lazy">
+              </picture>
+              <span class="screen-label">Preview · Example data</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+            </a>
+            <figcaption>Check the name and requested access. Approve once, allow three hours, or decline.</figcaption>
+          </figure>
+          <figure id="help-control" data-panel>
+            <a class="screen-shot" href="assets/support-chat.png" aria-label="Enlarge preview of step 3. Stay in control">
+              <picture>
+                <source media="(max-width: 500px)" srcset="assets/support-chat-narrow.png" width="630" height="765">
+                <img src="assets/support-chat.png" width="1404" height="1122" alt="Chat with Alex at CEC, a Controlling your screen indicator and a Disconnect & forget button." loading="lazy">
+              </picture>
+              <span class="screen-label">Preview · Example data</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+            </a>
+            <figcaption>See when your technician is viewing or controlling the screen. Choose <strong>Disconnect &amp; forget</strong> to end access.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <dialog id="preview-dialog" aria-label="CEC Support screenshot">
+        <div class="preview-toolbar">
+          <span class="micro">Preview · Example data</span>
+          <button type="button" data-zoom>Full size</button>
+          <form method="dialog"><button autofocus>Close</button></form>
+        </div>
+        <div class="preview-scroll" tabindex="0"></div>
+      </dialog>
+    </section>
+
+    <section class="performance wrap" id="performance" aria-labelledby="performance-title">
+      <div class="performance-copy">
+        <span class="eyebrow">Performance</span>
+        <h2 id="performance-title">What’s using your PC?</h2>
+        <p>Open the Performance card to keep a small monitor beside your work. Compare the whole computer with the AllMyStuff services that power CEC Support.</p>
+        <p>Expand the window for a closer look at CPU, GPU, memory and network traffic.</p>
+      </div>
+      <div class="app-window monitor" data-tour>
+        <div class="window-bar">
+          <span class="window-brand"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Performance</span>
+          <div class="tour-controls" role="group" aria-label="Compare example readings" hidden>
+            <button type="button" data-step aria-controls="performance-system" aria-pressed="false">System</button>
+            <button type="button" data-step aria-controls="performance-ams" aria-pressed="true">AllMyStuff</button>
+          </div>
+        </div>
+        <div aria-live="polite">
+          <figure id="performance-ams" data-panel>
+            <img src="assets/performance-ams.png" width="705" height="338" loading="lazy" alt="Example AllMyStuff and MyOwnMesh usage. CPU 1.13%, GPU 0.34%, RAM 287 MB and traffic 3.4 KB per second.">
+            <figcaption>Preview · AllMyStuff and MyOwnMesh</figcaption>
+          </figure>
+          <figure id="performance-system" data-panel>
+            <img src="assets/performance-system.png" width="705" height="338" loading="lazy" alt="Example system usage. CPU 25.87%, GPU 15.09%, RAM 7 GB and traffic 144 KB per second.">
+            <figcaption>Preview · Whole computer</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <div class="wrap quick-links" aria-label="Explore the app">
-      <a href="#help"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Help on your terms</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#toolbox"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg><span>A proper Toolbox</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#kvms"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg><span>KVMs, together</span><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-
     <section class="feature-section wrap" id="toolbox" aria-labelledby="toolbox-title">
       <div class="section-heading">
         <div><span class="eyebrow">The Toolbox</span><h2 id="toolbox-title">Less digging.<br>More fixing.</h2></div>
-        <p>Run Windows repairs or check Linux disk usage, network settings, and service logs.</p>
+        <p>See alerts on the Overview. Open Toolbox to review checks in the Wizard, then choose Advanced for individual diagnostics and repairs.</p>
       </div>
       <div class="toolbox-layout">
         <div class="app-window toolbox-window" data-tour>
           <div class="window-bar"><span class="window-brand"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Toolbox</span><span class="preview-label">Illustrated preview</span></div>
           <div class="tool-tabs tour-controls" aria-label="Preview Toolbox categories" hidden>
-            <button type="button" data-step aria-controls="tools-repairs" aria-pressed="true">Repairs</button>
-            <button type="button" data-step aria-controls="tools-windows" aria-pressed="false">Windows tools</button>
-            <button type="button" data-step aria-controls="tools-advanced" aria-pressed="false">Advanced</button>
+            <button type="button" data-step aria-controls="tools-wizard" aria-pressed="true">Wizard</button>
+            <button type="button" data-step aria-controls="tools-repairs" aria-pressed="false">Repairs</button>
+            <button type="button" data-step aria-controls="tools-windows" aria-pressed="false">Desktop tools</button>
+            <button type="button" data-step aria-controls="tools-advanced" aria-pressed="false">System utilities</button>
           </div>
           <div class="toolbox-preview">
             <span class="preview-watermark" aria-hidden="true">PREVIEW</span>
+            <div class="tools-panel" id="tools-wizard" data-panel>
+              <h3 class="fallback-title">Wizard</h3>
+              <div class="wizard-demo">
+                <div><strong>3 of 4 passed</strong><span class="ui-button">Refresh status</span></div>
+                <div><span>System storage</span><strong>Passed</strong></div>
+                <div><span>System File Checker</span><strong>Passed</strong></div>
+                <div><span>System drive scan</span><strong class="attention">Needs attention</strong></div>
+                <div><span>Windows Update restart</span><strong>Passed</strong></div>
+              </div>
+            </div>
             <div class="tools-panel" id="tools-repairs" data-panel>
               <h3 class="fallback-title">Repairs</h3>
               <div class="tool-grid">
@@ -124,7 +174,7 @@
               </div>
             </div>
             <div class="tools-panel" id="tools-windows" data-panel>
-              <h3 class="fallback-title">Windows tools</h3>
+              <h3 class="fallback-title">Desktop tools</h3>
               <div class="tool-grid">
                 <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><strong>Task Manager</strong><span>See what's running</span></div>
                 <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg><strong>Device Manager</strong><span>Hardware &amp; drivers</span></div>
@@ -133,7 +183,7 @@
               </div>
             </div>
             <div class="tools-panel" id="tools-advanced" data-panel>
-              <h3 class="fallback-title">Advanced</h3>
+              <h3 class="fallback-title">System utilities</h3>
               <div class="tool-grid">
                 <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><strong>Crucible Tests</strong><span>Hardware stress tests</span></div>
                 <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-drive"/></svg><strong>Disk Management</strong><span>Drives &amp; partitions</span></div>
@@ -142,7 +192,7 @@
               </div>
             </div>
           </div>
-          <div class="toolbox-footer"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Repairs open in visible administrator windows.</div>
+          <div class="toolbox-footer"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Some checks and repairs require administrator access.</div>
         </div>
         <div class="progress-showcase">
           <div class="progress-heading"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span>See the work happen.</span></div>
@@ -161,9 +211,9 @@
         <div class="kvm-showcase">
           <div class="hardware-stage"><div class="hardware-ring" aria-hidden="true"></div><img src="assets/kvm-hero.png" alt="CEC KVM Pro with its screen and rear connections" loading="lazy"><span class="hardware-caption">CEC KVM Pro</span></div>
           <div class="app-window kvm-window">
-            <div class="window-bar"><span class="window-brand"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>KVM &amp; Claiming</span><span class="preview-label">Illustrated preview</span></div>
+            <div class="window-bar"><span class="window-brand"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>Hardware KVM</span><span class="preview-label">Illustrated preview</span></div>
             <div class="kvm-panel">
-              <div class="device-heading"><svg class="icon device-icon" aria-hidden="true"><use href="#i-chip"/></svg><div><h3>My CEC KVM Pro</h3><p><span class="status-dot"></span>Attached to this computer</p></div><span class="device-tag">Claimed</span></div>
+              <div class="device-heading"><svg class="icon device-icon" aria-hidden="true"><use href="#i-chip"/></svg><div><h3>My CEC KVM Pro</h3><p><span class="status-dot"></span>Linked to this computer</p></div><span class="device-tag">Claimed</span></div>
               <div class="device-actions"><span><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>Open</span><span><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</span><span><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Update</span></div>
               <div class="kvm-number"><span>KVM Support Number</span><strong>729 184 506</strong></div>
               <div class="kvm-request"><span class="avatar">A</span><div><strong>Alex wants to connect</strong><span>Verify code 351 827</span></div></div>
@@ -184,6 +234,7 @@
 
     <section class="download-section wrap" id="download" aria-labelledby="download-title">
       <h2 id="download-title">Download CEC Support</h2>
+      <p class="release-note"><a class="download-link" data-release href="https://github.com/mrjeeves/CECSupport/releases/latest">Latest release on GitHub ↗</a></p>
       <div class="download-grid">
         <article class="download-card" id="windows-download">
           <h3>Windows</h3>

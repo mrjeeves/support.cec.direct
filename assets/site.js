@@ -1,4 +1,4 @@
-// Controls switch illustrations only; they never run tools or start support.
+// The tours only switch previews. They cannot run tools or start support.
 document.querySelectorAll("[data-tour]").forEach(function (tour) {
   var controls = tour.querySelector(".tour-controls");
   var buttons = Array.from(tour.querySelectorAll("[data-step]"));
@@ -15,10 +15,39 @@ document.querySelectorAll("[data-tour]").forEach(function (tour) {
   buttons.forEach(function (button) {
     button.addEventListener("click", function () { select(button); });
   });
-  select(buttons[0]);
+  select(buttons.find(function (item) { return item.getAttribute("aria-pressed") === "true"; }) || buttons[0]);
   tour.classList.add("tour-ready");
   controls.hidden = false;
 });
+
+// Keep the screenshot links useful even without dialog support or JavaScript.
+var preview = document.getElementById("preview-dialog");
+if (preview && typeof preview.showModal === "function") {
+  var frame = preview.querySelector(".preview-scroll");
+  var zoom = preview.querySelector("[data-zoom]");
+  function setZoom(full) {
+    frame.classList.toggle("full-size", full);
+    zoom.textContent = full ? "Fit to window" : "Full size";
+    frame.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".screen-shot").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var screenshot = link.querySelector("img").cloneNode();
+      screenshot.loading = "eager";
+      frame.replaceChildren(screenshot);
+      preview.showModal();
+      setZoom(false);
+    });
+  });
+  zoom.addEventListener("click", function () {
+    setZoom(!frame.classList.contains("full-size"));
+  });
+  preview.addEventListener("click", function (event) {
+    if (event.target === preview) preview.close();
+  });
+}
 
 // Release-page links remain usable if JavaScript or the API is unavailable.
 fetch("https://api.github.com/repos/mrjeeves/CECSupport/releases/latest")
@@ -30,6 +59,11 @@ fetch("https://api.github.com/repos/mrjeeves/CECSupport/releases/latest")
     var tag = release.tag_name;
     if (!/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(tag) || !Array.isArray(release.assets)) return;
     var prefix = "https://github.com/mrjeeves/CECSupport/releases/download/" + tag + "/";
+    var releaseLink = document.querySelector("[data-release]");
+    if (releaseLink) {
+      releaseLink.href = "https://github.com/mrjeeves/CECSupport/releases/tag/" + tag;
+      releaseLink.textContent = "CEC Support " + tag + " on GitHub ↗";
+    }
     var assets = release.assets.filter(function (asset) {
       return asset && typeof asset.name === "string" && asset.state === "uploaded" &&
         asset.browser_download_url === prefix + encodeURIComponent(asset.name);

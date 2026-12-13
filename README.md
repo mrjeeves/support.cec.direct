@@ -3,34 +3,39 @@
 The CEC Support website: a static, visual tour of the desktop app on the shared
 CEC design system. Keep customer-facing copy brief; show the controls.
 
-- **Get help:** share a nine-digit Support Number, confirm the technician's name,
-  approve access, and use Forget to disconnect and revoke access.
-- **Toolbox:** selectable previews of repairs, Windows utilities, and advanced
-  tools, plus visible repair progress and downloadable logs.
-- **KVMs:** product photos alongside claiming, console, Wi-Fi, firmware updates,
-  and support approvals. Product cards link to the store for current pricing.
+- **Get help** walks through the Overview, a technician’s access request and a
+  chat with active screen control. Customers can choose **Disconnect & forget**
+  to end the session and revoke access.
+- **Performance** compares the system and AllMyStuff views of the compact monitor.
+- **Toolbox** illustrates the Wizard, repairs, desktop tools and system utilities.
+- **Hardware KVM** shows claiming, console access, Wi-Fi, firmware updates and
+  approvals. Product cards link to the store for current pricing.
 
-The support flow is number-based access to a private mesh. It does not advertise
-a public directory, a queue, or raising a hand. App illustrations are labelled
-previews and use example identities and numbers. Their controls only switch
-illustrations; they do not connect to a computer or execute repairs.
-The illustrated layout is simplified from the app, not a screenshot.
+The support flow uses a nine-digit number on a private mesh. Preview controls
+only switch examples or enlarge screenshots. They never connect to a computer
+or run repairs.
 
 ## Content sources
 
-Feature labels and behavior were checked against `mrjeeves/CECSupport` at
-`6065332`, especially `gui/src/ui/ApproveModal.svelte`, `AccessList.svelte`,
-`ToolboxWindow.svelte`, `KvmClaimCard.svelte`, and `KvmWifiModal.svelte`.
-The support-number-first messaging follows the private-mesh product direction.
-Keep firmware-dependent KVM controls qualified, and do not imply every model
-has Wi-Fi.
+The support and Performance screenshots use the CEC Support 0.2.69 frontend
+(`mrjeeves/CECSupport` at `ee28f29`, AllMyStuff `v0.4.2`) with simulated Tauri
+responses. Use fictional identities, messages, support numbers and hardware
+readings for future captures. Keep the preview labels visible.
+
+The support steps use 936 × 748 and 420 × 510 desktop windows captured at
+1.5× pixel density. The narrow layout appears on phones. Opening a preview
+shows the full desktop image. The Performance graphs come from the compact
+popout with the same example readings in both scopes.
+
+Toolbox and KVM panels are simplified illustrations. Keep firmware-dependent
+KVM controls qualified. Only some models have Wi-Fi.
 
 ## Local development and validation
 
 Run `just dev` to serve the site, or `python -m http.server 8000`.
 Run `just check` or `just build` (both use `python scripts/check_site.py`).
-Preview desktop and narrow mobile widths; check the support steps, Toolbox
-categories, keyboard focus, and download links.
+Preview desktop and narrow mobile widths. Check the support steps, image zoom,
+Performance scopes, Toolbox categories, keyboard focus and download links.
 
 The page has no build step or third-party UI runtime. Without JavaScript, all
 preview panels remain visible and downloads open GitHub's latest-release page.
@@ -51,6 +56,7 @@ the installer against stubbed downloads and package-manager calls.
 - `assets/site.js`: preview selectors and installer link resolution.
 - `install.sh`: Linux terminal installer served at `/install.sh`.
 - `ds/cec/`: shared tokens and self-hosted fonts. Do not edit the tokens here.
+- `assets/support-*.png`, `assets/performance-*.png`: app screenshots with example data.
 - `assets/kvm-*.png`: existing product photography.
 - `favicon.*`, `apple-touch-icon.png`, `assets/cec-logo.png`: brand assets.
 
