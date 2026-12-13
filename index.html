@@ -118,7 +118,7 @@
         <p>On compatible desktops, CEC Support uses <strong>hybrid post-quantum key exchange</strong> to protect your messages. It helps keep them private even if someone records the encrypted traffic today and tries to read it years later with a quantum computer.</p>
         <details>
           <summary>Which connections use it?</summary>
-          <p>Both desktop apps need MyOwnMesh 0.4.0 or later. In CEC Support, open <strong>Settings → Updates</strong> and check the <strong>Current</strong> version of <strong>MyOwnMesh Serve</strong>.</p>
+          <p><strong>CEC Support 0.3.0</strong> includes MyOwnMesh 0.4.0. Both computers need to run that version of MyOwnMesh or later. In CEC Support, open <strong>Settings → Updates</strong> and check the <strong>Current</strong> version of <strong>MyOwnMesh Serve</strong>.</p>
           <p>The two methods work together in TLS 1.3 on the ordered data channel that carries chat. Older devices can still connect using classical key exchange. Screen video and audio keep their separate encryption.</p>
           <p>Each connection has its own keys. A TURN relay passes along encrypted traffic. A mesh device that forwards a message can read it and negotiates protection separately for the next connection.</p>
           <a class="download-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.5.0/README.md#hybrid-post-quantum-key-exchange">Read the technical details ↗</a>
