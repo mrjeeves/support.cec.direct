@@ -13,11 +13,21 @@ class ReferenceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.references: list[tuple[str, str]] = []
+        self.ids: set[str] = set()
+        self.controls: set[str] = set()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         for name, value in attrs:
             if value and name in {"href", "src"}:
                 self.references.append((name, value))
+            elif value and name == "srcset" and not value.startswith("data:"):
+                for candidate in value.split(","):
+                    if candidate.strip():
+                        self.references.append((name, candidate.split()[0]))
+            elif name == "id" and value:
+                self.ids.add(value)
+            elif name == "aria-controls" and value:
+                self.controls.update(value.split())
 
 
 def resolve_reference(page: Path, value: str) -> Path | None:
@@ -44,7 +54,11 @@ def main() -> int:
         except (OSError, UnicodeError) as error:
             errors.append(f"{page.relative_to(ROOT)}: cannot parse: {error}")
             continue
+        for missing in sorted(parser.controls - parser.ids):
+            errors.append(f"{page.relative_to(ROOT)}: missing aria-controls target {missing!r}")
         for attribute, value in parser.references:
+            if value.startswith("#") and len(value) > 1 and unquote(value[1:]) not in parser.ids:
+                errors.append(f"{page.relative_to(ROOT)}: missing fragment {value!r}")
             target = resolve_reference(page, value)
             if target is not None and not target.exists():
                 errors.append(
