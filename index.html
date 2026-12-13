@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CEC Support · Remote help, performance and diagnostics</title>
-  <meta name="description" content="Get remote help on Windows and Linux. Review access requests, chat with your technician, check performance and manage your CEC KVMs.">
+  <meta name="description" content="Get remote help on Windows and Linux. Review access requests and chat with your technician using hybrid post-quantum key exchange on compatible desktops.">
   <meta name="theme-color" content="#070711">
   <link rel="canonical" href="https://support.cec.direct/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -42,7 +42,7 @@
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main navigation">
       <a class="brand" href="./"><img src="assets/cec-logo.png" width="44" height="32" alt=""><span>CEC <b>Support</b></span></a>
-      <div class="nav-links"><a href="#help">Get help</a><a href="#performance">Performance</a><a href="#toolbox">Toolbox</a><a href="#kvms">KVMs</a></div>
+      <div class="nav-links"><a href="#help">Get help</a><a href="#security">Security</a><a href="#performance">Performance</a><a href="#toolbox">Toolbox</a><a href="#kvms">KVMs</a></div>
       <a class="btn btn-primary btn-sm" href="#download">Download <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
     </nav>
   </header>
@@ -56,6 +56,7 @@
         <a class="btn btn-primary download-main" href="#download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download CEC Support</a>
         <p class="download-note">Free for <a href="#windows-download">Windows</a> and <a href="#linux-download">Linux</a></p>
         <a class="phone-link" href="tel:+17133096361">Call CEC <strong>713.309.6361</strong></a>
+        <a class="security-link" href="#security"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Post-quantum key exchange</a>
       </div>
 
       <div class="support-tour" data-tour>
@@ -69,7 +70,7 @@
             <a class="screen-shot" href="assets/support-overview.png" aria-label="Enlarge preview of step 1. Share number">
               <picture>
                 <source media="(max-width: 500px)" srcset="assets/support-overview-narrow.png" width="630" height="765">
-                <img src="assets/support-overview.png" width="1404" height="1122" alt="The Overview shows an example nine-digit support number and the Support access panel." fetchpriority="high">
+                <img src="assets/support-overview.png" width="1404" height="978" alt="The Overview shows an example nine-digit support number and the Support access panel." fetchpriority="high">
               </picture>
               <span class="screen-label">Preview · Example data</span>
               <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
@@ -80,7 +81,7 @@
             <a class="screen-shot" href="assets/support-approval.png" aria-label="Enlarge preview of step 2. Review request">
               <picture>
                 <source media="(max-width: 500px)" srcset="assets/support-approval-narrow.png" width="630" height="765">
-                <img src="assets/support-approval.png" width="1404" height="1122" alt="Alex at CEC requests screen control. The customer can approve three hours, approve once or decline." loading="lazy">
+                <img src="assets/support-approval.png" width="1404" height="978" alt="Alex at CEC requests screen control. The customer can approve three hours, approve once or decline." loading="lazy">
               </picture>
               <span class="screen-label">Preview · Example data</span>
               <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
@@ -91,7 +92,7 @@
             <a class="screen-shot" href="assets/support-chat.png" aria-label="Enlarge preview of step 3. Stay in control">
               <picture>
                 <source media="(max-width: 500px)" srcset="assets/support-chat-narrow.png" width="630" height="765">
-                <img src="assets/support-chat.png" width="1404" height="1122" alt="Chat with Alex at CEC, a Controlling your screen indicator and a Disconnect & forget button." loading="lazy">
+                <img src="assets/support-chat.png" width="1404" height="1098" alt="Chat with Alex at CEC, a Controlling your screen indicator and a Disconnect & forget button." loading="lazy">
               </picture>
               <span class="screen-label">Preview · Example data</span>
               <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
@@ -108,6 +109,33 @@
         </div>
         <div class="preview-scroll" tabindex="0"></div>
       </dialog>
+    </section>
+
+    <section class="security wrap" id="security" aria-labelledby="security-title">
+      <div class="security-copy">
+        <span class="eyebrow">Connection security</span>
+        <h2 id="security-title">Protecting your support chat</h2>
+        <p>On compatible desktops, CEC Support uses <strong>hybrid post-quantum key exchange</strong> to protect your messages. It helps keep them private even if someone records the encrypted traffic today and tries to read it years later with a quantum computer.</p>
+        <details>
+          <summary>Which connections use it?</summary>
+          <p>Both desktop apps need MyOwnMesh 0.4.0 or later. In CEC Support, open <strong>Settings → Updates</strong> and check the <strong>Current</strong> version of <strong>MyOwnMesh Serve</strong>.</p>
+          <p>The two methods work together in TLS 1.3 on the ordered data channel that carries chat. Older devices can still connect using classical key exchange. Screen video and audio keep their separate encryption.</p>
+          <p>Each connection has its own keys. A TURN relay passes along encrypted traffic. A mesh device that forwards a message can read it and negotiates protection separately for the next connection.</p>
+          <a class="download-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.5.0/README.md#hybrid-post-quantum-key-exchange">Read the technical details ↗</a>
+        </details>
+      </div>
+      <figure class="key-exchange">
+        <div class="key-diagram" aria-hidden="true">
+          <div class="endpoint"><svg class="icon"><use href="#i-screen"/></svg>Your PC</div>
+          <div class="key-paths">
+            <span>X25519</span>
+            <svg class="icon"><use href="#i-shield"/></svg>
+            <span>ML-KEM-768</span>
+          </div>
+          <div class="endpoint"><svg class="icon"><use href="#i-screen"/></svg>Technician</div>
+        </div>
+        <figcaption>On a direct link, both computers combine a classical method (X25519) with a post-quantum method (ML‑KEM‑768) to create the connection keys.</figcaption>
+      </figure>
     </section>
 
     <section class="performance wrap" id="performance" aria-labelledby="performance-title">
