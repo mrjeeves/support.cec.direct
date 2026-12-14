@@ -6,6 +6,9 @@ CEC design system. Keep customer-facing copy brief; show the controls.
 - **Get help** walks through the Overview, a technician’s access request and a
   chat with active screen control. Customers can choose **Disconnect & forget**
   to end the session and revoke access.
+- **Security** explains hybrid key exchange on compatible desktop data channels
+  and where customers can check the running MyOwnMesh version. The illustration
+  describes the protocol and does not report a live session.
 - **Performance** compares the system and AllMyStuff views of the compact monitor.
 - **Toolbox** illustrates the Wizard, repairs, desktop tools and system utilities.
 - **Hardware KVM** shows claiming, console access, Wi-Fi, firmware updates and
@@ -17,14 +20,15 @@ or run repairs.
 
 ## Content sources
 
-The support and Performance screenshots use the CEC Support 0.2.69 frontend
-(`mrjeeves/CECSupport` at `ee28f29`, AllMyStuff `v0.4.2`) with simulated Tauri
-responses. Use fictional identities, messages, support numbers and hardware
-readings for future captures. Keep the preview labels visible.
+The support tour uses the CEC Support frontend at `89cc702` with AllMyStuff
+`v0.5.0` and integrated window controls. The separate Performance comparison
+uses the 0.2.69 frontend at `ee28f29`. Both use simulated Tauri responses.
+Keep the preview labels visible and use fictional identities, messages, support
+numbers and hardware readings for future captures.
 
-The support steps use 936 × 748 and 420 × 510 desktop windows captured at
-1.5× pixel density. The narrow layout appears on phones. Opening a preview
-shows the full desktop image. The Performance graphs come from the compact
+The support steps use 936 px wide windows fitted to each view and a 420 × 510
+narrow window captured at 1.5× pixel density. Phones show the narrow layout.
+Opening a preview shows the full desktop image. The Performance graphs come from the compact
 popout with the same example readings in both scopes.
 
 Toolbox and KVM panels are simplified illustrations. Keep firmware-dependent
