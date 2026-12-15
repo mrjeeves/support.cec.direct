@@ -48,6 +48,10 @@ Linux packages. Linux links appear independently as each architecture and format
 is uploaded. Preview transitions never autoplay.
 Reduced-motion preferences disable smooth scrolling and transitions.
 
+The Linux card recommends the terminal installer. The Debian/Ubuntu command is
+visible by default, with a per-user AppImage command and manual downloads below.
+Copy buttons use the displayed commands. Both commands work without JavaScript.
+
 `install.sh` uses the same public GitHub release. It verifies the asset's SHA-256
 digest before handing the `.deb` to APT or placing the AppImage in `~/.local/bin`.
 Run `bash -n install.sh` and `python3 scripts/test_install.py` on Linux to check

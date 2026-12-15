@@ -49,6 +49,24 @@ if (preview && typeof preview.showModal === "function") {
   });
 }
 
+// Copy exactly the visible command, even if the release API is unavailable.
+document.querySelectorAll("[data-copy]").forEach(function (button) {
+  var command = document.getElementById(button.dataset.copy);
+  var status = button.parentElement.querySelector('[role="status"]');
+  if (!command || !status || !navigator.clipboard) return;
+  button.hidden = false;
+  button.addEventListener("click", async function () {
+    status.textContent = "";
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      status.textContent = "Copied";
+    } catch {
+      window.getSelection().selectAllChildren(command);
+      status.textContent = "Press Ctrl+C to copy the selected command.";
+    }
+  });
+});
+
 // Release-page links remain usable if JavaScript or the API is unavailable.
 fetch("https://api.github.com/repos/mrjeeves/CECSupport/releases/latest")
   .then(function (response) {
