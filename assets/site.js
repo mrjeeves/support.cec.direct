@@ -56,12 +56,14 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
   if (!command || !status || !navigator.clipboard) return;
   button.hidden = false;
   button.addEventListener("click", async function () {
-    status.textContent = "";
+    status.hidden = true;
     try {
       await navigator.clipboard.writeText(command.textContent);
-      status.textContent = "Copied";
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = "Copy"; }, 2000);
     } catch {
       window.getSelection().selectAllChildren(command);
+      status.hidden = false;
       status.textContent = "Press Ctrl+C to copy the selected command.";
     }
   });

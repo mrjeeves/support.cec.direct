@@ -48,13 +48,19 @@ Linux packages. Linux links appear independently as each architecture and format
 is uploaded. Preview transitions never autoplay.
 Reduced-motion preferences disable smooth scrolling and transitions.
 
-The Linux card recommends the terminal installer. The Debian/Ubuntu command is
-visible by default, with a per-user AppImage command and manual downloads below.
-Copy buttons use the displayed commands. Both commands work without JavaScript.
+The Linux card recommends one command, visible even without JavaScript.
+
+```sh
+curl -fsSL https://support.cec.direct/install.sh | sh
+```
+
+It uses the Debian package when APT and dpkg are available and otherwise
+installs the AppImage for the current user. Append `-s -- --appimage` after
+`sh` to force the AppImage. Manual downloads remain in the same card.
 
 `install.sh` uses the same public GitHub release. It verifies the asset's SHA-256
 digest before handing the `.deb` to APT or placing the AppImage in `~/.local/bin`.
-Run `bash -n install.sh` and `python3 scripts/test_install.py` on Linux to check
+Run `sh -n install.sh` and `python3 scripts/test_install.py` on Linux to check
 the installer against stubbed downloads and package-manager calls.
 
 ## Files

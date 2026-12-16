@@ -1,10 +1,10 @@
-#!/usr/bin/env bash
-# Install the latest published CEC Support desktop package.
-set -euo pipefail
+#!/bin/sh
+# curl -fsSL https://support.cec.direct/install.sh | sh
+set -eu
 
 usage() {
-  echo 'Usage: bash install.sh [--appimage]'
-  echo 'Default: install the Debian package with APT. Use --appimage to install for your user.'
+  echo 'Usage: sh install.sh [--appimage]'
+  echo 'Uses APT where available, otherwise installs an AppImage for your user.'
 }
 
 fail() {
@@ -12,55 +12,64 @@ fail() {
   exit 1
 }
 
-case "$#:${1:-}" in
-  0:) format=deb ;;
-  1:--appimage) format=AppImage ;;
-  1:-h|1:--help) usage; exit 0 ;;
-  *) usage >&2; exit 2 ;;
-esac
+download() {
+  curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+    --retry 2 --connect-timeout 15 "$@"
+}
 
-[[ $(uname -s) == Linux ]] || fail 'Run this installer on a Linux desktop.'
-for command in curl python3 sha256sum; do
-  command -v "$command" >/dev/null || fail "Install $command and run this installer again."
-done
-
-if [[ $format == deb ]]; then
-  command -v dpkg >/dev/null && command -v apt-get >/dev/null ||
-    fail 'The Debian package needs APT and dpkg. Use --appimage on other compatible Linux desktops.'
-  arch=$(dpkg --print-architecture)
-  case "$arch" in
-    amd64|arm64) ;;
-    *) fail "No Debian package is built for $arch. Use 64-bit x86 or ARM Linux." ;;
+# Read the full function before running it when the script arrives on stdin.
+main() {
+  case "$#:${1:-}" in
+    0:)
+      if command -v dpkg >/dev/null && command -v apt-get >/dev/null; then
+        format=deb
+      else
+        format=AppImage
+      fi ;;
+    1:--appimage) format=AppImage ;;
+    1:-h|1:--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
   esac
-  install_command=(apt-get install)
-  if (( EUID != 0 )); then
-    command -v sudo >/dev/null || fail 'This install needs sudo or a root shell.'
-    install_command=(sudo "${install_command[@]}")
+
+  [ "$(uname -s)" = Linux ] || fail 'Run this installer on a Linux desktop.'
+  for command in curl python3 sha256sum; do
+    command -v "$command" >/dev/null || fail "Install $command and run this installer again."
+  done
+
+  if [ "$format" = deb ]; then
+    arch=$(dpkg --print-architecture)
+    case "$arch" in
+      amd64|arm64) ;;
+      *) fail "No Debian package is built for $arch. Use 64-bit x86 or ARM Linux." ;;
+    esac
+    set -- apt-get install
+    if [ "$(id -u)" != 0 ]; then
+      command -v sudo >/dev/null || fail 'This install needs sudo or a root shell.'
+      set -- sudo "$@"
+    fi
+    workdir=$(mktemp -d /tmp/cec-support.XXXXXXXX)
+  else
+    [ "$(id -u)" != 0 ] || fail 'Run the AppImage installer as your desktop user.'
+    machine=$(uname -m)
+    case "$machine" in
+      x86_64) arch=amd64 ;;
+      aarch64) arch=aarch64 ;;
+      *) fail "No AppImage is built for $machine. Use 64-bit x86 or ARM Linux." ;;
+    esac
+    bin_dir="$HOME/.local/bin"
+    mkdir -p -- "$bin_dir"
+    # Stage on the same filesystem so updating never leaves a partial AppImage.
+    workdir=$(mktemp -d "$bin_dir/.cec-support.XXXXXXXX")
   fi
-  workdir=$(mktemp -d /tmp/cec-support.XXXXXXXX)
-else
-  (( EUID != 0 )) || fail 'Run the AppImage installer as your desktop user.'
-  machine=$(uname -m)
-  case "$machine" in
-    x86_64) arch=amd64 ;;
-    aarch64) arch=aarch64 ;;
-    *) fail "No AppImage is built for $machine. Use 64-bit x86 or ARM Linux." ;;
-  esac
-  bin_dir="$HOME/.local/bin"
-  mkdir -p -- "$bin_dir"
-  # Stage on the same filesystem so updating never leaves a partial AppImage.
-  workdir=$(mktemp -d "$bin_dir/.cec-support.XXXXXXXX")
-fi
-trap 'rm -rf -- "$workdir"' EXIT
+  trap 'rm -rf -- "$workdir"' 0
 
-repo=mrjeeves/CECSupport
-curl_args=(-q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 15)
-curl "${curl_args[@]}" --max-time 60 --header 'Accept: application/vnd.github+json' \
-  --output "$workdir/release.json" "https://api.github.com/repos/$repo/releases/latest" ||
-  fail 'Could not look up the latest GitHub release. Try again later or visit https://support.cec.direct/#download.'
+  repo=mrjeeves/CECSupport
+  download --max-time 60 --header 'Accept: application/vnd.github+json' \
+    --output "$workdir/release.json" "https://api.github.com/repos/$repo/releases/latest" ||
+    fail 'Could not look up the latest GitHub release. Try again later or visit https://support.cec.direct/#download.'
 
-# Match the native Tauri package for this release and use GitHub's asset digest.
-metadata=$(python3 - "$workdir/release.json" "$repo" "$arch" "$format" <<'PYTHON'
+  # Match the native Tauri package for this release and use GitHub's asset digest.
+  metadata=$(python3 - "$workdir/release.json" "$repo" "$arch" "$format" <<'PYTHON'
 import json
 import re
 import sys
@@ -95,25 +104,36 @@ if len(matches) != 1:
 name, url, digest = matches[0]
 if not isinstance(digest, str) or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
     sys.exit(f"CEC Support: The {arch} {package_format} download has no valid SHA-256 digest. Try again later.")
-print(name, url, digest.removeprefix("sha256:"), tag, sep="\t")
+print(name, url, digest[7:], tag, sep="\t")
 PYTHON
-)
-IFS=$'\t' read -r filename url sha256 version <<< "$metadata"
+  )
+  IFS="$(printf '\t')" read -r filename url sha256 version <<EOF
+$metadata
+EOF
 
-package="$workdir/$filename"
-printf 'Downloading CEC Support %s (%s %s)\n' "$version" "$arch" "$format"
-curl "${curl_args[@]}" --max-time 600 --output "$package" "$url" || fail 'The package download failed.'
-printf '%s  %s\n' "$sha256" "$filename" | (cd "$workdir" && sha256sum --check --status) ||
-  fail 'The package failed its SHA-256 check.'
+  package="$workdir/$filename"
+  printf 'Downloading CEC Support %s (%s %s)\n' "$version" "$arch" "$format"
+  download --max-time 600 --output "$package" "$url" || fail 'The package download failed.'
+  printf '%s  %s\n' "$sha256" "$filename" | (cd "$workdir" && sha256sum --check --status) ||
+    fail 'The package failed its SHA-256 check.'
 
-if [[ $format == deb ]]; then
-  # Let APT's unprivileged download user read this public local package.
-  chmod 0755 "$workdir"
-  chmod 0644 "$package"
-  "${install_command[@]}" "$package"
-else
-  destination="$bin_dir/cec-support.AppImage"
-  chmod 0755 "$package"
-  mv -fT -- "$package" "$destination"
-  printf 'Installed CEC Support %s. Launch it with:\n  %q\n' "$version" "$destination"
-fi
+  if [ "$format" = deb ]; then
+    # Let APT's unprivileged download user read this public local package.
+    chmod 0755 "$workdir"
+    chmod 0644 "$package"
+    # APT may ask to install dependencies. The pipe carrying this script
+    # cannot answer that prompt, so reconnect it to the user's terminal.
+    if ( : </dev/tty ) 2>/dev/null; then
+      "$@" "$package" </dev/tty
+    else
+      "$@" "$package" </dev/null
+    fi
+  else
+    destination="$bin_dir/cec-support.AppImage"
+    chmod 0755 "$package"
+    mv -fT -- "$package" "$destination"
+    printf 'Installed CEC Support %s. Launch it with:\n  ~/.local/bin/cec-support.AppImage\n' "$version"
+  fi
+}
+
+main "$@"

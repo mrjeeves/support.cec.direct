@@ -274,24 +274,15 @@
             <h3>Linux</h3>
             <span><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Terminal install recommended</span>
           </div>
-          <p>On <strong>Debian or Ubuntu</strong>, paste this command into Terminal and press Enter. Type your password if prompted.</p>
           <div class="install-command">
-            <pre><code id="deb-command">curl -fsSLo cec-support-install.sh https://support.cec.direct/install.sh &amp;&amp; bash cec-support-install.sh</code></pre>
-            <button class="btn btn-primary btn-sm" type="button" data-copy="deb-command" hidden>Copy command</button>
-            <span role="status"></span>
+            <code id="linux-command">curl -fsSL https://support.cec.direct/<wbr>install.sh | sh</code>
+            <button type="button" data-copy="linux-command" aria-label="Copy Linux install command" hidden>Copy</button>
+            <span role="status" hidden></span>
           </div>
-          <p class="install-note">The <a class="download-link" href="install.sh">installer</a> detects x86-64 or ARM64 and verifies the package checksum. Run it again to update.</p>
           <details>
-            <summary>Install an AppImage from Terminal</summary>
-            <p>On a desktop with FUSE, run this as your regular user. Open <code>~/.local/bin/cec-support.AppImage</code> to start the app.</p>
-            <div class="install-command">
-              <pre><code id="appimage-command">curl -fsSLo cec-support-install.sh https://support.cec.direct/install.sh &amp;&amp; bash cec-support-install.sh --appimage</code></pre>
-              <button class="btn btn-primary btn-sm" type="button" data-copy="appimage-command" hidden>Copy command</button>
-              <span role="status"></span>
-            </div>
-          </details>
-          <details>
-            <summary>Download packages manually</summary>
+            <summary>Other downloads</summary>
+            <p>The <a class="download-link" href="install.sh">installer</a> verifies the package for x86-64 or ARM64. It uses APT on Debian and Ubuntu. Elsewhere it saves an AppImage to <code>~/.local/bin/cec-support.AppImage</code>. AppImages need FUSE.</p>
+            <p>Requires curl, Python 3 and sha256sum. Run the same command again to update.</p>
             <p id="linux-download-status" role="status">See the latest GitHub release for Linux package availability.</p>
             <ul class="linux-downloads" id="linux-downloads" aria-label="Linux packages" hidden>
               <li hidden><a data-linux-package="amd64.deb"><strong>Debian package</strong><span>x86-64</span></a></li>
@@ -301,7 +292,6 @@
             </ul>
             <a class="download-link" href="https://github.com/mrjeeves/CECSupport/releases/latest">View release on GitHub <span aria-hidden="true">↗</span></a>
           </details>
-          <p class="install-note">Terminal installs need Bash, curl, Python 3 and sha256sum.</p>
         </article>
       </div>
     </section>
