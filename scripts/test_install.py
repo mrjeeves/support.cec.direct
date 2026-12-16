@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -64,8 +65,26 @@ class InstallerTest(unittest.TestCase):
         (self.root / "release.json").write_text(json.dumps({"tag_name": TAG, "assets": assets}))
         (self.root / "package").write_bytes(payload)
         return subprocess.run(
-            ["bash", str(INSTALLER), *args], env=self.env, text=True, capture_output=True, check=False
+            ["/bin/sh", "-s", "--", *args], input=INSTALLER.read_text(), env=self.env,
+            text=True, capture_output=True, check=False
         )
+
+    @unittest.skipIf(os.geteuid() == 0, "AppImage is installed by a desktop user")
+    def test_piped_command_without_apt_chooses_native_appimage(self):
+        # A small PATH keeps the runner's own apt-get out of this test.
+        bin_dir = self.root / "bin"
+        (bin_dir / "apt-get").unlink()
+        for tool in ("bash", "python3", "sha256sum", "id", "mkdir", "mktemp", "cp", "chmod", "mv", "rm"):
+            (bin_dir / tool).symlink_to(shutil.which(tool))
+        self.env["PATH"] = str(bin_dir)
+        self.env["TEST_MACHINE"] = "x86_64"
+        result = self.install([
+            release_asset("CEC.Support_0.2.63_amd64.deb"),
+            release_asset("CEC.Support_0.2.63_amd64.AppImage"),
+        ])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.root / ".local/bin/cec-support.AppImage").read_bytes(), PACKAGE)
+        self.assertFalse((self.root / "apt.log").exists())
 
     def test_apt_receives_only_the_matching_debian_package(self):
         name = "CEC Support_0.2.63_arm64.deb"

@@ -223,14 +223,12 @@ button { font: inherit; }
 .download-card details { border-top: 1px solid var(--border); padding-block: 10px; }
 .download-card summary { font-size: 14px; font-weight: 600; cursor: pointer; }
 .download-card summary:hover, .download-card summary::marker { color: var(--site-cyan); }
-.download-card .install-note { font-size: 13px; color: var(--site-muted); }
-.install-note:last-child { margin-block: 2px 0; }
-.install-note .download-link { font-size: inherit; }
 .download-card code { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
-.install-command { padding: 14px; border: 1px solid var(--border-bright); border-radius: 8px; background: var(--bg); }
-.install-command pre { width: 100%; margin: 0; white-space: pre-wrap; text-wrap: balance; font-size: 13px; line-height: 1.6; user-select: all; }
-.install-command .btn { margin: 0; }
-.install-command [role="status"] { color: var(--site-cyan); font-size: 13px; }
+.install-command { margin: 18px 0 12px; padding: 10px 12px; border: 1px solid var(--border-bright); border-radius: 8px; background: var(--bg); }
+.install-command code { flex: 1; min-width: 0; line-height: 1.6; user-select: all; }
+.install-command button { padding: 6px 10px; border: 1px solid var(--border-bright); border-radius: 5px; background: #ffffff08; font-size: 13px; font-weight: 600; color: var(--site-cyan); cursor: pointer; }
+.install-command button:hover { border-color: var(--site-cyan); }
+.install-command [role="status"] { width: 100%; color: var(--site-cyan); font-size: 13px; }
 .site-footer { border-top: 1px solid var(--border); padding: 27px 0; color: var(--site-muted); font-size: 11px; }
 .site-footer .wrap, .site-footer .wrap > div { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
 @media (max-width: 1000px) {
@@ -313,6 +311,7 @@ button { font: inherit; }
   .site-footer .wrap { flex-direction: column; gap: 14px; }
 }
 @media (max-width: 500px) {
+  .install-command code { font-size: 12px; }
   .support-tour .tour-controls button { flex-direction: column; gap: 4px; padding: 8px 2px; font-size: 11px; }
   .preview-toolbar { gap: 6px; padding: 10px; }
   .preview-toolbar button { padding: 6px 8px; font-size: 12px; }
