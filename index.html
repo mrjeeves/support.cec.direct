@@ -28,11 +28,6 @@
     <symbol id="i-enlarge" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></symbol>
     <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
-    <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 6L3 17a3 3 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-4 3-3-3zM16 3l5 5"/></symbol>
-    <symbol id="i-drive" viewBox="0 0 24 24"><path d="m5 4-3 11v5h20v-5L19 4zM2 15h20m-5 3h2"/></symbol>
-    <symbol id="i-network" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v5M5 17v-4h14v4"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/></symbol>
-    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a9 9 0 0 0-16-2L2 9m0-6v6h6m-4 7a9 9 0 0 0 16 2l2-3m0 6v-6h-6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
@@ -118,24 +113,43 @@
         <p>On compatible desktops, CEC Support uses <strong>hybrid post-quantum key exchange</strong> to protect your messages. It helps keep them private even if someone records the encrypted traffic today and tries to read it years later with a quantum computer.</p>
         <details>
           <summary>Which connections use it?</summary>
-          <p><strong>CEC Support 0.3.0</strong> includes MyOwnMesh 0.4.0. Both computers need to run that version of MyOwnMesh or later. In CEC Support, open <strong>Settings → Updates</strong> and check the <strong>Current</strong> version of <strong>MyOwnMesh Serve</strong>.</p>
+          <p>Check the <strong>Current</strong> column on both computers. It shows which version is running. The version tells you whether the feature is available. It can’t confirm which keys a particular session used.</p>
           <p>The two methods work together in TLS 1.3 on the ordered data channel that carries chat. Older devices can still connect using classical key exchange. Screen video and audio keep their separate encryption.</p>
           <p>Each connection has its own keys. A TURN relay passes along encrypted traffic. A mesh device that forwards a message can read it and negotiates protection separately for the next connection.</p>
-          <a class="download-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.5.0/README.md#hybrid-post-quantum-key-exchange">Read the technical details ↗</a>
+          <a class="download-link" href="https://github.com/mrjeeves/AllMyStuff/blob/v0.5.5/README.md#hybrid-post-quantum-key-exchange">Read the technical details ↗</a>
         </details>
       </div>
-      <figure class="key-exchange">
-        <div class="key-diagram" aria-hidden="true">
-          <div class="endpoint"><svg class="icon"><use href="#i-screen"/></svg>Your PC</div>
-          <div class="key-paths">
-            <span>X25519</span>
-            <svg class="icon"><use href="#i-shield"/></svg>
-            <span>ML-KEM-768</span>
-          </div>
-          <div class="endpoint"><svg class="icon"><use href="#i-screen"/></svg>Technician</div>
+      <div class="preview-tour" data-tour>
+        <div class="tour-controls" role="group" aria-label="Explore connection security" hidden>
+          <button type="button" data-step aria-controls="security-updates" aria-pressed="true">Check your version</button>
+          <button type="button" data-step aria-controls="security-keys" aria-pressed="false">How it works</button>
         </div>
-        <figcaption>On a direct link, both computers combine a classical method (X25519) with a post-quantum method (ML‑KEM‑768) to create the connection keys.</figcaption>
-      </figure>
+        <div class="tour-scenes" aria-live="polite">
+          <figure id="security-updates" data-panel>
+            <a class="screen-shot" href="assets/support-updates.png" aria-label="Enlarge Updates settings preview">
+              <picture>
+                <source media="(max-width: 500px)" srcset="assets/support-updates-narrow.png" width="690" height="1079">
+                <img src="assets/support-updates.png" width="1218" height="916" loading="lazy" alt="Settings open to Updates with MyOwnMesh Serve 0.4.1 in the Current column.">
+              </picture>
+              <span class="screen-label">Preview · Example data</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+            </a>
+            <figcaption>In <strong>Settings → Updates</strong>, look for <strong>MyOwnMesh Serve</strong>. Both computers need version 0.4.0 or later for hybrid key exchange.</figcaption>
+          </figure>
+          <figure id="security-keys" class="key-exchange" data-panel>
+            <div class="key-diagram" aria-hidden="true">
+              <div class="endpoint"><svg class="icon"><use href="#i-screen"/></svg>Your PC</div>
+              <div class="key-paths">
+                <span>X25519</span>
+                <svg class="icon"><use href="#i-shield"/></svg>
+                <span>ML-KEM-768</span>
+              </div>
+              <div class="endpoint"><svg class="icon"><use href="#i-screen"/></svg>Technician</div>
+            </div>
+            <figcaption>On a direct link, both computers combine a classical method (X25519) with a post-quantum method (ML‑KEM‑768) to create the connection keys.</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section class="performance wrap" id="performance" aria-labelledby="performance-title">
@@ -143,90 +157,109 @@
         <span class="eyebrow">Performance</span>
         <h2 id="performance-title">What’s using your PC?</h2>
         <p>Open the Performance card to keep a small monitor beside your work. Compare the whole computer with the AllMyStuff services that power CEC Support.</p>
-        <p>Expand the window for a closer look at CPU, GPU, memory and network traffic.</p>
+        <p>Choose <strong>Expand</strong> in the app to see how usage changes over time.</p>
       </div>
-      <div class="app-window monitor" data-tour>
-        <div class="window-bar">
-          <span class="window-brand"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Performance</span>
-          <div class="tour-controls" role="group" aria-label="Compare example readings" hidden>
-            <button type="button" data-step aria-controls="performance-system" aria-pressed="false">System</button>
-            <button type="button" data-step aria-controls="performance-ams" aria-pressed="true">AllMyStuff</button>
-          </div>
+      <div class="preview-tour" data-tour>
+        <div class="tour-controls" role="group" aria-label="Compare example readings" hidden>
+          <button type="button" data-step aria-controls="performance-ams" aria-pressed="true">AllMyStuff</button>
+          <button type="button" data-step aria-controls="performance-system" aria-pressed="false">System</button>
+          <button type="button" data-step aria-controls="performance-dashboard" aria-pressed="false">Expanded</button>
         </div>
-        <div aria-live="polite">
+        <div class="tour-scenes" aria-live="polite">
           <figure id="performance-ams" data-panel>
-            <img src="assets/performance-ams.png" width="705" height="338" loading="lazy" alt="Example AllMyStuff and MyOwnMesh usage. CPU 1.13%, GPU 0.34%, RAM 287 MB and traffic 3.4 KB per second.">
-            <figcaption>Preview · AllMyStuff and MyOwnMesh</figcaption>
+            <a class="screen-shot" href="assets/performance-ams.png" aria-label="Enlarge AllMyStuff performance preview">
+              <img src="assets/performance-ams.png" width="784" height="389" loading="lazy" alt="Compact monitor showing AllMyStuff and MyOwnMesh using 1.69% CPU and 287 MB of memory.">
+              <span class="screen-label">Preview · Example data</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+            </a>
+            <figcaption>See how much CPU, graphics, memory and network capacity the support services use.</figcaption>
           </figure>
           <figure id="performance-system" data-panel>
-            <img src="assets/performance-system.png" width="705" height="338" loading="lazy" alt="Example system usage. CPU 25.87%, GPU 15.09%, RAM 7 GB and traffic 144 KB per second.">
-            <figcaption>Preview · Whole computer</figcaption>
+            <a class="screen-shot" href="assets/performance-system.png" aria-label="Enlarge system performance preview">
+              <img src="assets/performance-system.png" width="784" height="389" loading="lazy" alt="System view showing 25.87% CPU, 15.09% GPU, 7 GB of memory and 144 KB/s of traffic.">
+              <span class="screen-label">Preview · Example data</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+            </a>
+            <figcaption>Switch to <strong>System</strong> to see the same readings for everything running on the computer.</figcaption>
+          </figure>
+          <figure id="performance-dashboard" data-panel>
+            <a class="screen-shot" href="assets/performance-dashboard.png" aria-label="Enlarge expanded Performance dashboard preview">
+              <img src="assets/performance-dashboard.png" width="1558" height="678" loading="lazy" alt="Expanded Performance dashboard with a 60-second CPU graph and a list of other resources.">
+              <span class="screen-label">Preview · Example data</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+            </a>
+            <figcaption>Select a resource in the expanded window to see its history. This graph shows the last minute of CPU activity.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="feature-section wrap" id="toolbox" aria-labelledby="toolbox-title">
-      <div class="section-heading">
-        <div><span class="eyebrow">The Toolbox</span><h2 id="toolbox-title">Less digging.<br>More fixing.</h2></div>
-        <p>See alerts on the Overview. Open Toolbox to review checks in the Wizard, then choose Advanced for individual diagnostics and repairs.</p>
+    <section class="toolbox-layout wrap" id="toolbox" aria-labelledby="toolbox-title" data-tour>
+      <div class="toolbox-copy">
+        <span class="eyebrow">The Toolbox</span>
+        <h2 id="toolbox-title">Less digging.<br>More fixing.</h2>
+        <p>Open Toolbox from the Overview to check your PC. Choose <strong>Advanced</strong> for individual tools and repairs.</p>
+        <div class="tour-controls tool-tabs" role="group" aria-label="Preview Windows Toolbox categories" hidden>
+          <button type="button" data-step aria-controls="tools-wizard" aria-pressed="true"><strong>Wizard</strong><span>See what needs attention.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" data-step aria-controls="tools-repairs" aria-pressed="false"><strong>Repairs</strong><span>Run a scan and save the results.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" data-step aria-controls="tools-windows" aria-pressed="false"><strong>Desktop tools</strong><span>Find the right Windows app.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" data-step aria-controls="tools-advanced" aria-pressed="false"><strong>System utilities</strong><span>Inspect drives and test hardware.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="tool-note">Windows examples. Some repairs require administrator access.</p>
       </div>
-      <div class="toolbox-layout">
-        <div class="app-window toolbox-window" data-tour>
-          <div class="window-bar"><span class="window-brand"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Toolbox</span><span class="preview-label">Illustrated preview</span></div>
-          <div class="tool-tabs tour-controls" aria-label="Preview Toolbox categories" hidden>
-            <button type="button" data-step aria-controls="tools-wizard" aria-pressed="true">Wizard</button>
-            <button type="button" data-step aria-controls="tools-repairs" aria-pressed="false">Repairs</button>
-            <button type="button" data-step aria-controls="tools-windows" aria-pressed="false">Desktop tools</button>
-            <button type="button" data-step aria-controls="tools-advanced" aria-pressed="false">System utilities</button>
-          </div>
-          <div class="toolbox-preview">
-            <span class="preview-watermark" aria-hidden="true">PREVIEW</span>
-            <div class="tools-panel" id="tools-wizard" data-panel>
-              <h3 class="fallback-title">Wizard</h3>
-              <div class="wizard-demo">
-                <div><strong>3 of 4 passed</strong><span class="ui-button">Refresh status</span></div>
-                <div><span>System storage</span><strong>Passed</strong></div>
-                <div><span>System File Checker</span><strong>Passed</strong></div>
-                <div><span>System drive scan</span><strong class="attention">Needs attention</strong></div>
-                <div><span>Windows Update restart</span><strong>Passed</strong></div>
-              </div>
-            </div>
-            <div class="tools-panel" id="tools-repairs" data-panel>
-              <h3 class="fallback-title">Repairs</h3>
-              <div class="tool-grid">
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong>System File Checker</strong><span>Repair system files</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg><strong>Repair Windows image</strong><span>DISM</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-drive"/></svg><strong>Scan system drive</strong><span>Online disk check</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg><strong>Flush DNS cache</strong><span>Clear stale addresses</span></div>
-              </div>
-            </div>
-            <div class="tools-panel" id="tools-windows" data-panel>
-              <h3 class="fallback-title">Desktop tools</h3>
-              <div class="tool-grid">
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><strong>Task Manager</strong><span>See what's running</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg><strong>Device Manager</strong><span>Hardware &amp; drivers</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><strong>Event Viewer</strong><span>Windows event logs</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg><strong>System Information</strong><span>Your PC at a glance</span></div>
-              </div>
-            </div>
-            <div class="tools-panel" id="tools-advanced" data-panel>
-              <h3 class="fallback-title">System utilities</h3>
-              <div class="tool-grid">
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><strong>Crucible Tests</strong><span>Hardware stress tests</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-drive"/></svg><strong>Disk Management</strong><span>Drives &amp; partitions</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><strong>Registry Editor</strong><span>Advanced configuration</span></div>
-                <div class="tool"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong>Reliability Monitor</strong><span>Stability history</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="toolbox-footer"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Some checks and repairs require administrator access.</div>
-        </div>
-        <div class="progress-showcase">
-          <div class="progress-heading"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span>See the work happen.</span></div>
-          <div class="job-preview"><div><strong>System File Checker</strong><span>Scanning · example</span></div><span class="job-percent">68<small>%</small></span><div class="progress-track" aria-hidden="true"><span></span></div><p>Verification in progress</p></div>
-          <div class="log-preview"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><div><strong>Keep the results.</strong><span>Download your repair logs.</span></div></div>
-        </div>
+      <div class="tour-scenes" aria-live="polite">
+        <figure id="tools-wizard" data-panel>
+          <a class="screen-shot" href="assets/toolbox-wizard.png" aria-label="Enlarge Toolbox Wizard preview">
+            <picture>
+              <source media="(max-width: 500px)" srcset="assets/toolbox-wizard-narrow.png" width="702" height="1077">
+              <img src="assets/toolbox-wizard.png" width="1244" height="1091" loading="lazy" alt="The Wizard shows three passed checks and a storage warning with an Open Disk Cleanup button.">
+            </picture>
+            <span class="screen-label">Preview · Example data</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+          </a>
+          <figcaption>This drive is 98% full. <strong>Open Disk Cleanup</strong> lets you review files Windows can remove.</figcaption>
+        </figure>
+        <figure id="tools-repairs" data-panel>
+          <a class="screen-shot" href="assets/toolbox-repairs.png" aria-label="Enlarge Toolbox repairs preview">
+            <picture>
+              <source media="(max-width: 500px)" srcset="assets/toolbox-repairs-narrow.png" width="669" height="612">
+              <img src="assets/toolbox-repairs.png" width="1066" height="673" loading="lazy" alt="Advanced tools for an online disk scan, System File Checker, Windows image repair and clearing the DNS cache.">
+            </picture>
+            <span class="screen-label">Preview · Example data</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+          </a>
+          <a class="screen-shot" href="assets/toolbox-activity.png" aria-label="Enlarge completed scan preview">
+            <picture>
+              <source media="(max-width: 500px)" srcset="assets/toolbox-activity-narrow.png" width="642" height="407">
+              <img src="assets/toolbox-activity.png" width="1125" height="396" loading="lazy" alt="Activity shows a completed System File Checker scan with no integrity violations and the Export output button.">
+            </picture>
+            <span class="screen-label">Preview · Example data</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+          </a>
+          <figcaption>Follow the scan in <strong>Activity</strong> and use <strong>Export output</strong> to share the results with your technician.</figcaption>
+        </figure>
+        <figure id="tools-windows" data-panel>
+          <a class="screen-shot" href="assets/toolbox-desktop.png" aria-label="Enlarge desktop tools preview">
+            <picture>
+              <source media="(max-width: 500px)" srcset="assets/toolbox-desktop-narrow.png" width="669" height="894">
+              <img src="assets/toolbox-desktop.png" width="1066" height="983" loading="lazy" alt="Desktop tools include Disk Cleanup, Event Viewer, Device Manager, Services, System Information and Task Manager.">
+            </picture>
+            <span class="screen-label">Preview · Example data</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+          </a>
+          <figcaption>Open <strong>Device Manager</strong> to check a driver or <strong>Event Viewer</strong> to look up a recent error.</figcaption>
+        </figure>
+        <figure id="tools-advanced" data-panel>
+          <a class="screen-shot" href="assets/toolbox-utilities.png" aria-label="Enlarge system utilities preview">
+            <picture>
+              <source media="(max-width: 500px)" srcset="assets/toolbox-utilities-narrow.png" width="669" height="999">
+              <img src="assets/toolbox-utilities.png" width="1066" height="1099" loading="lazy" alt="System utilities include Disk Management, Resource Monitor, Reliability Monitor and Crucible Tests.">
+            </picture>
+            <span class="screen-label">Preview · Example data</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+          </a>
+          <figcaption>Check the stability history in <strong>Reliability Monitor</strong> or open <strong>Crucible Tests</strong> for hardware diagnostics.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -234,18 +267,50 @@
       <div class="wrap">
         <div class="section-heading">
           <div><span class="eyebrow">CEC KVM management</span><h2 id="kvm-title">Small box.<br>Big backup plan.</h2></div>
-          <p>Manage it in the app.<br>Reach your PC before the operating system starts.</p>
+          <p>Reach your PC before the operating system starts. Use CEC Support to manage the KVM and review requests from your technician.</p>
         </div>
         <div class="kvm-showcase">
           <div class="hardware-stage"><div class="hardware-ring" aria-hidden="true"></div><img src="assets/kvm-hero.png" alt="CEC KVM Pro with its screen and rear connections" loading="lazy"><span class="hardware-caption">CEC KVM Pro</span></div>
-          <div class="app-window kvm-window">
-            <div class="window-bar"><span class="window-brand"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>Hardware KVM</span><span class="preview-label">Illustrated preview</span></div>
-            <div class="kvm-panel">
-              <div class="device-heading"><svg class="icon device-icon" aria-hidden="true"><use href="#i-chip"/></svg><div><h3>My CEC KVM Pro</h3><p><span class="status-dot"></span>Linked to this computer</p></div><span class="device-tag">Claimed</span></div>
-              <div class="device-actions"><span><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>Open</span><span><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</span><span><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Update</span></div>
-              <div class="kvm-number"><span>KVM Support Number</span><strong>729 184 506</strong></div>
-              <div class="kvm-request"><span class="avatar">A</span><div><strong>Alex wants to connect</strong><span>Verify code 351 827</span></div></div>
-              <div class="kvm-approve"><span class="ui-button primary">Approve for 3 hours</span><span class="decline">Decline</span></div>
+          <div class="preview-tour" data-tour>
+            <div class="tour-controls" role="group" aria-label="Preview hardware KVM steps" hidden>
+              <button type="button" data-step aria-controls="kvm-claim" aria-pressed="false">Claim</button>
+              <button type="button" data-step aria-controls="kvm-linked" aria-pressed="false">Manage</button>
+              <button type="button" data-step aria-controls="kvm-request" aria-pressed="true">Review request</button>
+            </div>
+            <div class="tour-scenes" aria-live="polite">
+              <figure id="kvm-claim" data-panel>
+                <a class="screen-shot" href="assets/kvm-claim.png" aria-label="Enlarge KVM setup preview">
+                  <picture>
+                    <source media="(max-width: 500px)" srcset="assets/kvm-claim-narrow.png" width="606" height="294">
+                    <img src="assets/kvm-claim.png" width="1005" height="323" loading="lazy" alt="A discovered Reception KVM Pro with the Claim this KVM button.">
+                  </picture>
+                  <span class="screen-label">Preview · Example data</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+                </a>
+                <figcaption>Choose <strong>Claim this KVM</strong> when your device appears. Confirm which computer it’s plugged into.</figcaption>
+              </figure>
+              <figure id="kvm-linked" data-panel>
+                <a class="screen-shot" href="assets/kvm-linked.png" aria-label="Enlarge linked KVM preview">
+                  <picture>
+                    <source media="(max-width: 500px)" srcset="assets/kvm-linked-narrow.png" width="606" height="519">
+                    <img src="assets/kvm-linked.png" width="1005" height="445" loading="lazy" alt="A linked KVM with its own support number and controls to open the console, configure Wi-Fi, update or unclaim.">
+                  </picture>
+                  <span class="screen-label">Preview · Example data</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+                </a>
+                <figcaption>Open the console, set up Wi-Fi on supported models or update the firmware from the <strong>Hardware KVM</strong> card.</figcaption>
+              </figure>
+              <figure id="kvm-request" data-panel>
+                <a class="screen-shot" href="assets/kvm-request.png" aria-label="Enlarge KVM support request preview">
+                  <picture>
+                    <source media="(max-width: 500px)" srcset="assets/kvm-request-narrow.png" width="606" height="609">
+                    <img src="assets/kvm-request.png" width="1005" height="574" loading="lazy" alt="Alex at CEC requests access to the KVM. A verification code, Approve and Decline buttons are visible.">
+                  </picture>
+                  <span class="screen-label">Preview · Example data</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-enlarge"/></svg>
+                </a>
+                <figcaption>Verify the code with your technician before you approve. In this example, approval lasts three hours.</figcaption>
+              </figure>
             </div>
           </div>
         </div>
