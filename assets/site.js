@@ -9,7 +9,7 @@ document.querySelectorAll("[data-tour]").forEach(function (tour) {
       item.setAttribute("aria-pressed", String(item === button));
     });
     panels.forEach(function (panel) {
-      panel.hidden = panel.id !== button.getAttribute("aria-controls");
+      panel.toggleAttribute("inert", panel.id !== button.getAttribute("aria-controls"));
     });
   }
   buttons.forEach(function (button) {
